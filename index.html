@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>happy new year 💌</title>
+    <link rel="stylesheet" href="css/style.css" />
+
+    <link
+      rel="icon"
+      href="https://lovelyy.app/static/brand/icons/favicon.ico?v=1c6c12f3"
+      sizes="32x32"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="https://lovelyy.app/static/brand/icons/favicon.svg?v=1ebac872"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="https://lovelyy.app/static/brand/icons/icon-192.png?v=f522978a"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="https://lovelyy.app/static/brand/icons/apple-touch-icon.png?v=71f62ebd"
+    />
+
+    <link
+      rel="preload"
+      href="https://lovelyy.app/static/img/letter/linen.webp?v=376b9c73"
+      as="image"
+    />
+    <link
+      rel="preload"
+      href="https://lovelyy.app/static/img/letterxmas/envelope.webp?v=18e00b07"
+      as="image"
+    />
+    <link
+      rel="preload"
+      href="https://lovelyy.app/static/img/letterxmas/seal.webp?v=b1fd70de"
+      as="image"
+    />
+
+    <script src="js/loader.js"></script>
+  </head>
+  <body>
+    <div class="bg"></div>
+
+    <!-- Password screen: shown before the original envelope experience. -->
+    <section
+      class="password-screen"
+      id="passwordScreen"
+      aria-label="Secret word"
+    >
+      <div class="password-snow-glow"></div>
+      <div
+        class="password-envelope"
+        role="img"
+        aria-label="A Christmas envelope"
+      >
+        <div class="password-envelope-title">happy new year</div>
+        <div class="password-seal" aria-hidden="true"></div>
+      </div>
+      <form class="password-form" id="passwordForm" autocomplete="off">
+        <label class="sr-only" for="secretWord">Secret word</label>
+        <input
+          id="secretWord"
+          name="secretWord"
+          type="password"
+          placeholder="secret word"
+          spellcheck="false"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" aria-label="Unlock">→</button>
+      </form>
+      <p
+        class="password-error"
+        id="passwordError"
+        role="alert"
+        aria-live="polite"
+      ></p>
+    </section>
+
+    <audio id="song" preload="none"></audio>
+    <div class="player" id="player" hidden>
+      <div class="pl-body">
+        <div class="pl-info">
+          <span class="pl-name" id="plName" dir="auto"></span
+          ><span class="pl-idx" id="plIdx"></span>
+        </div>
+        <button
+          class="pl-btn"
+          id="plPrev"
+          type="button"
+          aria-label="Previous song"
+        >
+          <svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z" /></svg>
+        </button>
+        <button
+          class="pl-btn pl-main"
+          id="plPlay"
+          type="button"
+          aria-label="Play / pause"
+        >
+          <svg class="i-play" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          <svg class="i-pause" viewBox="0 0 24 24">
+            <path d="M7 5h4v14H7zM13 5h4v14h-4z" />
+          </svg>
+        </button>
+        <button class="pl-btn" id="plNext" type="button" aria-label="Next song">
+          <svg viewBox="0 0 24 24">
+            <path d="M16 5h2v14h-2zM4 5v14l11-7z" />
+          </svg>
+        </button>
+      </div>
+      <button
+        class="pl-toggle"
+        id="plToggle"
+        type="button"
+        aria-label="Music"
+        aria-expanded="false"
+      >
+        <span></span><span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <section class="scene on" id="s1">
+      <div class="env-wrap" id="envWrap">
+        <div class="env" id="env">
+          <div class="env-shadow"></div>
+          <div class="env-inside"></div>
+          <div class="env-letter-clip">
+            <div class="env-letter" id="envLetter"></div>
+          </div>
+          <div class="env-pocket"></div>
+          <div class="env-flap">
+            <div class="face front"></div>
+            <div class="face back"></div>
+            <div class="print">
+              <p class="kicker" dir="auto">happy new year</p>
+            </div>
+            <button
+              class="seal"
+              id="seal"
+              type="button"
+              aria-label="Break the seal"
+            ></button>
+          </div>
+        </div>
+      </div>
+      <div class="below"><p class="hint" id="hint">tap the seal</p></div>
+    </section>
+
+    <section class="scene" id="s2">
+      <div class="paper" id="paper">
+        <div class="pc-top"></div>
+        <div class="pc-mid" id="pcMid"></div>
+        <div class="pc-bot"></div>
+        <img
+          class="stk stk-holly"
+          src="https://lovelyy.app/static/img/letterxmas/holly.webp?v=1ffd0420"
+          alt=""
+          decoding="async"
+        />
+        <img
+          class="stk stk-tree"
+          src="https://lovelyy.app/static/img/letterxmas/tree.webp?v=6b2321e8"
+          alt=""
+          decoding="async"
+        />
+        <div class="letter-text" id="letterText">
+          <h1 dir="auto">my fav person</h1>
+          <p class="body" dir="auto">
+            سنة جديدة بتبدأ وبجد عايز اقولك ان انا مبسوط اننا سوا وبوجودك ديما
+            ونفضل نعيش مع بعض تفاصيل كتير حلوة ونعمل ذكريات أحلى من كل اللي فات.
+            ❤️ يمكن مش عارف السنة دي مخبيالنا إيه بس عارف إني عايز أعيشها معاكي،
+            وأكون سبب ديما في ضحكتك ، وأفضل دايمًا معاكي كل سنة وإنتِ احلي حاجه
+            حصلتلي وكل سنة وإنتِ اقرب شخص ليا بحبك اوي ويارب كل السنين الجاية
+            نبدأها ديما واحنا سوا. ❤️
+          </p>
+        </div>
+      </div>
+      <button class="next" id="toMemories" type="button">Our memories →</button>
+    </section>
+
+    <section class="scene" id="s3">
+      <div class="memories">
+        <h2 dir="auto">ذكرياتنا سوا</h2>
+        <p class="photo-help">Our little moments, one photo at a time ❤️</p>
+        <div
+          class="stack"
+          id="stack"
+          data-worker="https://lovelyy.app/static/js/letter-photos.worker.js?v=516b15c6"
+        >
+          <!-- Add your photos to images/ using photo-01.jpeg ... photo16.jpeg -->
+          <div class="photo">
+            <img
+              data-src="images/photo01.jpeg"
+              alt="Our memory 1"
+              decoding="async"
+              draggable="false"
+            />
+          </div>
+          <div class="photo">
+            <img
+              data-src="images/photo02.jpeg"
+              alt="Our memory 2"
+              decoding="async"
+              draggable="false"
+            />
+          </div>
+          <div class="photo">
+            <img
+              data-src="images/photo03.jpeg"
+              alt="Our memory 3"
+              decoding="async"
+              draggable="false"
+            />
+          </div>
+          <div class="photo">
+            <img
+              data-src="images/photo04.jpeg"
+              alt="Our memory 4"
+              decoding="async"
+              draggable="false"
+            />
+          </div>
+          <div class="photo">
+            <img
+              data-src="images/photo05.jpeg"
+              alt="Our memory 5"
+              decoding="async"
+              draggable="false"
+            />
+          </div>
+          <div class="photo">
+            <img
+              data-src="images/photo06.jpeg"
+              alt="Our memory 6"
+              decoding="async"
+              draggable="false"
+            />
+          </div>
+          <div class="photo">
+            <img
+              data-src="images/photo07.jpeg"
+              alt="Our memory 7"
+              decoding="async"
+              draggable="false"
+            />
+          </div>
+          <div class="photo">
+            <img
+              data-src="images/photo08.jpeg"
+              alt="Our memory 8"
+              decoding="async"
+              draggable="false"
+            />
+          </div>
+          <div class="photo">
+            <img
+              data-src="images/photo09.jpeg"
+              alt="Our memory 9"
+              decoding="async"
+              draggable="false"
+            />
+          </div>
+          <div class="photo">
+            <img
+              data-src="images/photo10.jpeg"
+              alt="Our memory 10"
+              decoding="async"
+              draggable="false"
+            />
+          </div>
+          <div class="photo">
+            <img
+              data-src="images/photo11.jpeg"
+              alt="Our memory 11"
+              decoding="async"
+              draggable="false"
+            />
+          </div>
+          <div class="photo">
+            <img
+              data-src="images/photo12.jpeg"
+              alt="Our memory 12"
+              decoding="async"
+              draggable="false"
+            />
+          </div>
+          <div class="photo">
+            <img
+              data-src="images/photo13.jpeg"
+              alt="Our memory 13"
+              decoding="async"
+              draggable="false"
+            />
+          </div>
+          <div class="photo">
+            <img
+              data-src="images/photo14.jpeg"
+              alt="Our memory 14"
+              decoding="async"
+              draggable="false"
+            />
+          </div>
+          <div class="photo">
+            <img
+              data-src="images/photo15.jpeg"
+              alt="Our memory 15"
+              decoding="async"
+              draggable="false"
+            />
+          </div>
+          <div class="photo">
+            <img
+              data-src="images/photo16.jpeg"
+              alt="Our memory 16"
+              decoding="async"
+              draggable="false"
+            />
+          </div>
+        </div>
+
+        <p class="count" id="count"></p>
+        <p class="tip">tap or swipe</p>
+      </div>
+
+      <section class="together" id="together" data-start="2025-10-02">
+        <img
+          class="mini-seal"
+          src="https://lovelyy.app/static/img/letterxmas/seal.webp?v=b1fd70de"
+          alt=""
+        />
+        <h3 class="sec-title" dir="auto">بقالنا سوا</h3>
+        <div class="clock">
+          <div class="unit"><b id="cDays">0</b><small>days</small></div>
+          <div class="unit"><b id="cHours">0</b><small>hours</small></div>
+          <div class="unit"><b id="cMins">0</b><small>mins</small></div>
+          <div class="unit"><b id="cSecs">0</b><small>secs</small></div>
+        </div>
+        <p class="since" id="since"></p>
+        <p class="csub" dir="auto">وكل ثانيه بتعدي بنبسط اكتر اننا سوا</p>
+      </section>
+
+      <section class="moments">
+        <h3 class="sec-title" dir="auto">تواريخ مش هننساها</h3>
+        <ol class="timeline" id="timeline">
+          <li class="m">
+            <span class="m-seal"></span>
+            <div class="m-card">
+              <p class="m-text" dir="auto">أول مرة كلمتك</p>
+              <p class="m-date" data-date="2025-10-02">2025-10-02</p>
+            </div>
+          </li>
+          <li class="m">
+            <span class="m-seal"></span>
+            <div class="m-card">
+              <p class="m-text" dir="auto">أول يوم قولتلك بحبك</p>
+              <p class="m-date" data-date="2026-06-16">2026-06-16</p>
+            </div>
+          </li>
+          <li class="m">
+            <span class="m-seal"></span>
+            <div class="m-card">
+              <p class="m-text" dir="auto">
+                أول مرة اتمشينا فيه ونفس يوم السلسلة
+              </p>
+              <p class="m-date" data-date="2026-10-12">2026-10-12</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="ending">
+        <img
+          class="mini-seal"
+          src="https://lovelyy.app/static/img/letterxmas/seal.webp?v=b1fd70de"
+          alt=""
+        />
+        <p class="end-line" dir="auto">merry christmas ❤️</p>
+        <button class="replay" id="replay" type="button">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          >
+            <path d="M4 12a8 8 0 1 0 2.6-5.9" />
+            <path d="M4 4v4h4" />
+          </svg>
+          Read it again
+        </button>
+      </section>
+    </section>
+
+    <script type="application/json" id="songData">
+      {
+        "names": ["\u2764\ufe0f"],
+        "urls": [
+          "https://lovelyy-media.com/c/christmas-lovely/aud/ogjCK95lLRuAYhvHyyPx.mp3"
+        ]
+      }
+    </script>
+    <script src="js/script.js" defer></script>
+
+    <div id="snowl" aria-hidden="true"></div>
+    <script type="application/json" id="xmImg">
+      {
+        "snow": "https://lovelyy.app/static/vendor/falling-snow-1.0.0.js?v=ecc52653"
+      }
+    </script>
+    <script src="https://lovelyy.app/static/themes/christmas.js?v=299e3890"></script>
+    <script src="js/snow.js" defer></script>
+  </body>
+</html>
